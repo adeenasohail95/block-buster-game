@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlockBuster Arcade</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-glow" aria-hidden="true"></div>
+
+    <main class="app-shell">
+        <div class="ambient-layer" aria-hidden="true">
+            <span class="orb orb-one"></span>
+            <span class="orb orb-two"></span>
+            <span class="orb orb-three"></span>
+            <span class="spark spark-one"></span>
+            <span class="spark spark-two"></span>
+            <span class="spark spark-three"></span>
+        </div>
+
+        <section id="menuScreen" class="screen active" aria-labelledby="menuTitle">
+            <div class="panel hero-panel">
+                <p class="eyebrow">AAA Arcade Edition</p>
+                <h1 id="menuTitle" class="title-logo">
+                    <span class="title-logo-top">BlockBuster</span>
+                    <span class="title-logo-bottom">Snake Arena</span>
+                </h1>
+                <p class="hero-copy">
+                    A polished neon survival challenge with cinematic energy, smooth controls, and a glowing premium board.
+                </p>
+
+                <div class="menu-buttons">
+                    <button id="startBtn" class="btn btn-primary">Start Game</button>
+                    <button id="instructionsBtn" class="btn">Instructions</button>
+                    <button id="settingsBtn" class="btn">Settings</button>
+                    <button id="quitBtn" class="btn btn-danger">Quit</button>
+                </div>
+
+                <div class="menu-badges" aria-hidden="true">
+                    <span>Neon HUD</span>
+                    <span>Dynamic Speed</span>
+                    <span>Touch Controls</span>
+                </div>
+
+                <p id="quitHint" class="hint hidden">Your browser blocked auto-close. You can close this tab manually.</p>
+            </div>
+        </section>
+
+        <section id="instructionsScreen" class="screen" aria-labelledby="instructionsTitle">
+            <div class="panel info-panel">
+                <p class="eyebrow">Mission Briefing</p>
+                <h2 id="instructionsTitle">How To Play</h2>
+                <ul class="feature-list">
+                    <li>Use Arrow keys or WASD to steer the snake.</li>
+                    <li>Mouse movement and swipe gestures also guide direction.</li>
+                    <li>Eat energy pickups to grow longer and raise your score.</li>
+                    <li>Avoid walls and your own trail to stay in the run.</li>
+                    <li>Press P or Escape to pause and resume instantly.</li>
+                </ul>
+                <button id="backToMenuBtn" class="btn btn-primary">Back to Main Menu</button>
+            </div>
+        </section>
+
+        <section id="settingsScreen" class="screen" aria-labelledby="settingsTitle">
+            <div class="panel settings-panel">
+                <p class="eyebrow">Control Deck</p>
+                <h2 id="settingsTitle">Settings</h2>
+
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label for="themeToggleBtn">Theme</label>
+                        <button id="themeToggleBtn" class="btn">Theme: Light</button>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="speedSelect">Difficulty</label>
+                        <select id="speedSelect">
+                            <option value="easy">Easy</option>
+                            <option value="normal" selected>Normal</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="lightSnakeSelect">Light Snake Color</label>
+                        <select id="lightSnakeSelect">
+                            <option value="forest">Forest Green</option>
+                            <option value="ink">Ink Black</option>
+                            <option value="teal">Teal</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="lightFoodSelect">Light Food Color</label>
+                        <select id="lightFoodSelect">
+                            <option value="red">Bright Red</option>
+                            <option value="orange">Orange</option>
+                            <option value="magenta">Magenta</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="darkSnakeSelect">Dark Snake Color</label>
+                        <select id="darkSnakeSelect">
+                            <option value="mint">Mint</option>
+                            <option value="cyan">Cyan</option>
+                            <option value="white">White</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <label for="darkFoodSelect">Dark Food Color</label>
+                        <select id="darkFoodSelect">
+                            <option value="pink">Hot Pink</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="orange">Orange</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+                    <button id="backFromSettingsBtn" class="btn">Back to Main Menu</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="gameScreen" class="screen" aria-labelledby="gameTitle">
+            <div class="panel game-panel">
+                <div class="game-head">
+                    <div>
+                        <p class="eyebrow">Live Match</p>
+                        <h2 id="gameTitle">Arcade Arena</h2>
+                    </div>
+                    <div class="hud">
+                        <div class="hud-card">
+                            <span class="hud-label">Score</span>
+                            <span id="scoreValue" class="hud-value">0</span>
+                        </div>
+                        <div class="hud-card">
+                            <span class="hud-label">High Score</span>
+                            <span id="highScoreValue" class="hud-value">0</span>
+                        </div>
+                        <div class="hud-actions">
+                            <button id="pauseBtn" class="btn">Pause</button>
+                            <button id="muteBtn" class="btn">Mute: Off</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="canvas-stage">
+                    <div class="canvas-frame">
+                        <div class="canvas-badge">Neon Grid</div>
+                        <canvas id="gameCanvas" width="600" height="600" aria-label="Snake game board"></canvas>
+                    </div>
+                </div>
+
+                <p id="quickHint" class="quick-hint">Use Arrow Keys/WASD, mouse, or swipe. Press P to pause.</p>
+
+                <div class="mobile-controls" aria-label="Touch controls">
+                    <button data-dir="up" class="control-btn" aria-label="Move up">▲</button>
+                    <div class="middle-row">
+                        <button data-dir="left" class="control-btn" aria-label="Move left">◀</button>
+                        <button data-dir="down" class="control-btn" aria-label="Move down">▼</button>
+                        <button data-dir="right" class="control-btn" aria-label="Move right">▶</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pauseScreen" class="screen overlay" aria-labelledby="pauseTitle">
+            <div class="card dramatic-card">
+                <p class="eyebrow">Status</p>
+                <h2 id="pauseTitle">Paused</h2>
+                <p class="overlay-copy">Take a breath, line up your next turn, and dive back into the glow.</p>
+                <button id="resumeBtn" class="btn btn-primary">Resume</button>
+                <button id="pauseToMenuBtn" class="btn">Main Menu</button>
+            </div>
+        </section>
+
+        <section id="gameOverScreen" class="screen overlay" aria-labelledby="gameOverTitle">
+            <div class="card dramatic-card game-over-card">
+                <p class="eyebrow">Run Complete</p>
+                <h2 id="gameOverTitle">Game Over</h2>
+                <p class="score-line">Final Score: <span id="finalScoreValue">0</span></p>
+                <p class="overlay-copy">Tip: smoother turns come from early inputs with mouse or swipe.</p>
+                <button id="playAgainBtn" class="btn btn-primary">Play Again</button>
+                <button id="gameOverToMenuBtn" class="btn">Go to Main Menu</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
